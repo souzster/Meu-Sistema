@@ -1,0 +1,62 @@
+/* Banner do topo. A arte do computador é limitada em largura (65rem) para
+   acompanhar o conteúdo da página, e as bordas ficam esfumadas para se
+   misturar ao fundo creme. */
+.banner {
+  background: var(--creme, #f8f6f1);
+}
+
+.banner h1 {
+  margin: 0;
+  font: inherit;
+}
+
+.banner picture {
+  display: block;
+  max-width: 65rem; /* para um banner maior ou menor, mude só este número */
+  margin: 0 auto;
+}
+
+.banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 48rem) {
+  .banner picture {
+    -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0,
+        #000 2.5%,
+        #000 97.5%,
+        transparent 100%
+      ),
+      linear-gradient(180deg, transparent 0, #000 5%, #000 96%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(
+        90deg,
+        transparent 0,
+        #000 2.5%,
+        #000 97.5%,
+        transparent 100%
+      ),
+      linear-gradient(180deg, transparent 0, #000 5%, #000 96%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  /* Faixa dourada: desenhada em CSS para ir de ponta a ponta da tela.
+     No celular ela já faz parte da imagem. */
+  .banner::after {
+    content: "";
+    display: block;
+    height: 14px;
+    background: linear-gradient(
+      90deg,
+      #ab8642 0%,
+      #c2a362 25%,
+      #dabf7a 50%,
+      #ddc481 75%,
+      #b08d49 100%
+    );
+  }
+}

@@ -1,0 +1,300 @@
+/* Página inicial do Ateliê MG Artes */
+
+body:has(.site) {
+  background: #f8f6f1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.site) {
+    scroll-behavior: smooth;
+  }
+}
+
+.site {
+  --creme: #f8f6f1;
+  --marrom: #3d281e;
+  --marrom-suave: #6a5448;
+  --dourado: #c3a15b;
+  --dourado-claro: #e2cf9c;
+
+  min-height: 100vh;
+  background: var(--creme);
+  color: var(--marrom);
+  font-family: var(--fonte-serif), Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.site a {
+  color: inherit;
+}
+
+.site a:focus-visible {
+  outline: 3px solid var(--marrom);
+  outline-offset: 3px;
+}
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho-interno {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0.75rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "logo menu icones";
+  align-items: center;
+  gap: 1rem 2rem;
+}
+
+.cabecalho-logo {
+  grid-area: logo;
+  display: block;
+  width: 8.5rem;
+}
+
+.cabecalho-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.menu {
+  grid-area: menu;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+}
+
+.menu a {
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+
+.menu a:hover {
+  color: var(--dourado);
+}
+
+.cabecalho-icones {
+  grid-area: icones;
+  display: flex;
+  gap: 0.9rem;
+  color: var(--dourado);
+}
+
+.cabecalho-icones a {
+  display: inline-flex;
+  padding: 0.25rem;
+}
+
+.cabecalho-icones a:hover {
+  color: var(--marrom);
+}
+
+@media (max-width: 40rem) {
+  .cabecalho-interno {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo icones"
+      "menu menu";
+    gap: 0.5rem 1rem;
+  }
+
+  .cabecalho-logo {
+    width: 6rem;
+  }
+
+  .menu {
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-top: 1px solid var(--dourado-claro);
+    padding-top: 0.6rem;
+  }
+
+  .menu a {
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* ---------- Faixa de categorias ---------- */
+.categorias-faixa {
+  max-width: 62rem;
+  margin: 2rem auto 0;
+  padding: 0 1.25rem;
+}
+
+.categorias-faixa ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem 1rem;
+}
+
+@media (min-width: 48rem) {
+  .categorias-faixa ul {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.categorias-faixa a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.categorias-faixa img {
+  width: 100%;
+  max-width: 8.5rem;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 0.4rem 1rem -0.6rem rgba(61, 40, 30, 0.5);
+  transition: transform 0.2s ease;
+}
+
+.categorias-faixa a:hover img {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .categorias-faixa img {
+    transition: none;
+  }
+}
+
+/* ---------- Destaques ---------- */
+.destaques {
+  max-width: 62rem;
+  margin: 3rem auto 0;
+  padding: 0 1.25rem;
+}
+
+.destaques h2,
+.secao h2 {
+  text-align: center;
+  font-weight: 500;
+}
+
+.destaques h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.destaques-lista {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.25rem;
+}
+
+.produto {
+  background: #fff;
+  border-radius: 1.1rem;
+  padding: 0.75rem 0.75rem 1.25rem;
+  box-shadow: 0 0.8rem 1.6rem -1.2rem rgba(61, 40, 30, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.produto-foto {
+  position: relative;
+  width: 100%;
+}
+
+.produto-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 0.8rem;
+}
+
+.produto-preco {
+  position: absolute;
+  top: 0.8rem;
+  right: -0.4rem;
+  background: #4a3224;
+  color: #fbf3e4;
+  padding: 0.2rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.produto h3 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.produto-botao,
+.contato-lista a {
+  display: inline-block;
+  border: 1.5px solid var(--dourado);
+  border-radius: 999px;
+  padding: 0.45rem 1.6rem;
+  text-decoration: none;
+}
+
+.produto-botao {
+  margin-top: auto;
+}
+
+.produto-botao:hover,
+.contato-lista a:hover {
+  background: var(--marrom);
+  border-color: var(--marrom);
+  color: var(--creme);
+}
+
+/* ---------- Sobre nós e Contato ---------- */
+.secao {
+  max-width: 62rem;
+  margin: 3.5rem auto 0;
+  padding: 0 1.25rem;
+}
+
+.secao h2 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.secao p {
+  max-width: 40rem;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--marrom-suave);
+}
+
+.contato-lista {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape-site {
+  margin-top: 3.5rem;
+  border-top: 1px solid var(--dourado-claro);
+  padding: 1.5rem 1.25rem 2rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--marrom-suave);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}

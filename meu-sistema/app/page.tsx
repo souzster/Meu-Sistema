@@ -1,65 +1,73 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { Cormorant_Garamond } from "next/font/google";
+import Banner from "./Banner";
+import Cabecalho from "./Cabecalho";
+import FaixaCategorias from "./FaixaCategorias";
+import Destaques from "./Destaques";
+import { linkWhatsApp, site } from "./site-dados";
+import "./home.css";
 
-// Edite apenas este bloco com os seus dados.
-const dados = {
-  nome: "Souza",
-  profissao: "Agencia de teste",
-  cidade: "Erechim, RS",
-  resumo:
-    "Em duas ou três frases: o que você faz, para quem faz e como pode ajudar quem chegou até aqui.",
-  contatos: [
-    {
-      rotulo: "WhatsApp",
-      texto: "(11) 90000-0000",
-      href: "https://wa.me/5511900000000",
-    },
-    {
-      rotulo: "E-mail",
-      texto: "voce@email.com",
-      href: "mailto:voce@email.com",
-    },
-    {
-      rotulo: "LinkedIn",
-      texto: "linkedin.com/in/seu-perfil",
-      href: "https://linkedin.com/in/seu-perfil",
-    },
-    {
-      rotulo: "Instagram",
-      texto: "@seuperfil",
-      href: "https://instagram.com/seuperfil",
-    },
-  ],
+const serif = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--fonte-serif",
+});
+
+export const metadata: Metadata = {
+  title: "Ateliê MG Artes | Brindes e combos de festas em 3D",
+  description:
+    "Peças personalizadas feitas com carinho: brindes, combos, decoração e lembrancinhas em 3D para a sua festa.",
 };
 
 export default function Home() {
   return (
-    <main className="pagina">
-      <section className="cartao" aria-labelledby="nome">
-        <div className="cartao-topo">
-          <h1 id="nome">{dados.nome}</h1>
-          <p className="profissao">{dados.profissao}</p>
-        </div>
-        <p className="cidade">{dados.cidade}</p>
-      </section>
+    <div className={`site ${serif.variable}`} id="topo">
+      <Cabecalho />
 
-      <section className="conteudo">
-        <p className="resumo">{dados.resumo}</p>
+      <main>
+        <Banner />
+        <FaixaCategorias />
+        <Destaques />
 
-        <ul className="contatos">
-          {dados.contatos.map((c) => (
-            <li key={c.rotulo}>
-              <a href={c.href} target="_blank" rel="noopener noreferrer">
-                <span className="contato-rotulo">{c.rotulo}</span>
-                <span className="contato-texto">{c.texto}</span>
+        <section id="sobre" className="secao">
+          <h2>Sobre nós</h2>
+          <p>{site.sobre}</p>
+        </section>
+
+        <section id="contato" className="secao">
+          <h2>Contato</h2>
+          <p>Fale com a gente para pedir um orçamento ou tirar dúvidas.</p>
+          <ul className="contato-lista">
+            <li>
+              <a
+                href={linkWhatsApp("Olá! Vim pelo site.")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp
               </a>
             </li>
-          ))}
-        </ul>
-      </section>
+            <li>
+              <a href={`mailto:${site.email}`}>E-mail</a>
+            </li>
+            <li>
+              <a
+                href={`https://instagram.com/${site.instagram}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram
+              </a>
+            </li>
+          </ul>
+        </section>
+      </main>
 
-      <footer className="rodape">
+      <footer className="rodape-site">
+        <p>© {site.nome}</p>
         <Link href="/entrar">Área restrita</Link>
       </footer>
-    </main>
+    </div>
   );
 }
